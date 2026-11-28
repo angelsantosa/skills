@@ -3,8 +3,9 @@
 #
 # Non-interactive and idempotent: safe for an agent to run repeatedly.
 # Each directory in skills/ (except names starting with "_") is symlinked into
-# every target skills directory. Re-running picks up new skills; --uninstall
-# removes only the links this repo created.
+# every target skills directory. Re-running picks up new skills and drops ones
+# this repo renamed or removed; --uninstall removes only the links this repo
+# created.
 #
 # Usage:
 #   ./install.sh                 install into the default targets
@@ -67,6 +68,17 @@ for target in "${target_dirs[@]}"; do
   fi
 
   run mkdir -p "$target"
+  # Drop what this repo installed earlier for skills it no longer has (renamed or removed).
+  for entry in "$target"/*; do
+    [ -e "$entry" ] || [ -L "$entry" ] || continue
+    name="$(basename "$entry")"
+    case " ${skills[*]} " in *" $name "*) continue ;; esac
+    if [ -L "$entry" ]; then
+      case "$(readlink "$entry")" in "$SRC_DIR"/*) run rm "$entry"; echo "  removed $name (no longer in this repo)" ;; esac
+    elif [ -f "$entry/.installed-from" ] && [ "$(cat "$entry/.installed-from")" = "$REPO_DIR" ]; then
+      run rm -rf "$entry"; echo "  removed $name (no longer in this repo)"
+    fi
+  done
   for name in "${skills[@]}"; do
     src="$SRC_DIR/$name"; dst="$target/$name"
     if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
