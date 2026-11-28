@@ -1,0 +1,16 @@
+# Runs the repo's Verify command (see "Agent workflow" in AGENTS.md) on every PR
+# and on the default branch. Keep the job named `check`: branch protection
+# requires a check with that name.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [REPLACE_WITH_DEFAULT_BRANCH]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Add the toolchain setup this project needs here, for example actions/setup-node.
+      - name: Verify
+        run: REPLACE_WITH_VERIFY_COMMAND
