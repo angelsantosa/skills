@@ -1,20 +1,36 @@
 # skills
 
-Personal agent skills for Claude Code and Codex: PR babysitting, end-to-end orchestration, and more.
+Personal agent skills for Claude Code and Codex. Together they take an idea to merged code through GitHub issues: shape the idea, set up the repo, write the issues, build each one, review it and merge it.
 
 Each skill is a folder under `skills/` with a `SKILL.md` (YAML frontmatter `name` + `description`, then instructions). Folders starting with `_` (like `_template`) are never installed.
 
-| Skill | Purpose |
-|---|---|
-| `bootstrap-repo` | Create or adopt a GitHub repo: owner question, labels, templates, "Agent workflow" block, CI |
-| `plan-issues` | Turn a spec, bug or request into issues an agent can finish |
-| `github-comments` | Format and attribute anything an agent posts on GitHub as you |
-| `babysit-prs` | Shepherd PRs to green (skeleton) |
-| `orchestrate-work` | Plan → delegate → review → fix → merge (skeleton) |
+| Skill | Say | What it does |
+|---|---|---|
+| `orchestrate-work` | "orchestrate this project" | Drives a project to done from wherever it stands, one delegated agent per issue |
+| `shape-idea` | "I have an idea" | Turns an idea into a spec: stack, what gets built now, what waits |
+| `bootstrap-repo` | "set up a repo" | Creates or adopts a GitHub repo: asks who owns it, adds labels, templates and CI |
+| `plan-issues` | "file issues for this" | Turns a spec, bug or request into issues an agent can finish |
+| `ship-issue` | "ship issue 12" | Takes one issue to a merged or ready PR |
+| `design-ui` | "design this page" | Writes a design brief, builds to it, checks it in a browser |
+| `review-pr` | "review this PR" | Reviews a PR or branch when the repo has no review bot |
+| `babysit-pr` | "babysit this PR" | Gets a PR through CI and review, and merges when allowed |
+| `retro` | "run a retro" | Turns what went wrong into checks, standards and skill fixes |
+| `model-routing` | (automatic) | Says which model does which kind of work |
+| `github-comments` | (automatic) | Formats and attributes what an agent posts on GitHub as you |
 
-Each skill works on its own. Some call others by name, and the installer installs them all together:
+Each skill works on its own. Some call others, and the installer installs them all together:
 
+- `orchestrate-work` uses `shape-idea`, `bootstrap-repo`, `plan-issues`, `ship-issue`, `babysit-pr`, `retro` and `model-routing`.
+- `ship-issue` uses `plan-issues`, `design-ui`, `babysit-pr`, `model-routing` and `github-comments`.
+- `babysit-pr` uses `review-pr`, `plan-issues` and `github-comments`.
+- `review-pr` and `design-ui` use `model-routing` and `github-comments`.
+- `shape-idea` uses `bootstrap-repo` and `plan-issues`.
 - `plan-issues` uses `bootstrap-repo` and `github-comments`.
+- `retro` uses `plan-issues`.
+
+The skills keep their state on GitHub: labels show where each issue stands, and a tracking issue maps each project. Settings for one repo live in the "Agent workflow" block that `bootstrap-repo` adds to its `AGENTS.md`. Which model does what lives in `skills/model-routing/SKILL.md`.
+
+Requirements: an authenticated [GitHub CLI](https://cli.github.com) (`gh`), and `python3` for `babysit-pr`'s `pr-wait` script. Handing work to another provider's model needs a harness that can do that, such as T3 Code.
 
 ## Install
 
@@ -48,7 +64,7 @@ curl -fsSL https://raw.githubusercontent.com/angelsantosa/skills/main/bootstrap.
 - `~/.claude/skills/` (Claude Code)
 - `~/.codex/skills/` and `~/.agents/skills/` (Codex)
 
-Because they're symlinks, `git pull` updates every agent at once. Rerun `install.sh` only after adding or removing a skill. Start a new agent session to pick up changes.
+Because they're symlinks, `git pull` updates every agent at once. Rerun `install.sh` after a skill is added, renamed or removed; it links the new ones and drops the links for skills that are gone. Start a new agent session to pick up changes.
 
 | Option | Effect |
 |---|---|
@@ -77,4 +93,4 @@ To have one skill call another, write ``use the `other-skill` skill`` in its ste
 
 ## Credits
 
-Ideas adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack), [mattpocock/skills](https://github.com/mattpocock/skills), [coderabbitai/skills](https://github.com/coderabbitai/skills), [greptileai/skills](https://github.com/greptileai/skills) and the agent skills in [coder/coder](https://github.com/coder/coder). The text here is our own.
+Ideas adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack), [mattpocock/skills](https://github.com/mattpocock/skills), [coderabbitai/skills](https://github.com/coderabbitai/skills), [greptileai/skills](https://github.com/greptileai/skills) and the agent skills in [coder/coder](https://github.com/coder/coder). The text here is our own, except `skills/babysit-pr/scripts/pr-wait`, which is tstack's script, unchanged, under its MIT license (`pr-wait.LICENSE`).
