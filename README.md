@@ -6,8 +6,15 @@ Each skill is a folder under `skills/` with a `SKILL.md` (YAML frontmatter `name
 
 | Skill | Purpose |
 |---|---|
+| `bootstrap-repo` | Create or adopt a GitHub repo: owner question, labels, templates, "Agent workflow" block, CI |
+| `plan-issues` | Turn a spec, bug or request into issues an agent can finish |
+| `github-comments` | Format and attribute anything an agent posts on GitHub as you |
 | `babysit-prs` | Shepherd PRs to green (skeleton) |
 | `orchestrate-work` | Plan → delegate → review → fix → merge (skeleton) |
+
+Each skill works on its own. Some call others by name, and the installer installs them all together:
+
+- `plan-issues` uses `bootstrap-repo` and `github-comments`.
 
 ## Install
 
@@ -65,3 +72,9 @@ cp -R skills/_template skills/my-skill   # set `name: my-skill` in its SKILL.md
 scripts/validate.sh
 ./install.sh
 ```
+
+To have one skill call another, write ``use the `other-skill` skill`` in its steps. `scripts/validate.sh` fails if the named skill doesn't exist.
+
+## Credits
+
+Ideas adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack), [mattpocock/skills](https://github.com/mattpocock/skills), [coderabbitai/skills](https://github.com/coderabbitai/skills), [greptileai/skills](https://github.com/greptileai/skills) and the agent skills in [coder/coder](https://github.com/coder/coder). The text here is our own.

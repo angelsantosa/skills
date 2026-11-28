@@ -1,0 +1,14 @@
+# name	color	description   (tab-separated; read by scripts/sync-labels.sh)
+type:feature	1D76DB	New behavior the product doesn't have today
+type:change	5319E7	Existing behavior should work differently
+type:bug	D73A4A	Behavior is wrong compared with what's expected
+type:chore	C5DEF5	Upkeep: dependencies, CI, tooling, small compatibility work
+type:refactor	BFD4F2	Internal improvement with no intended behavior change
+type:spike	FBCA04	Time-boxed question; delivers findings, not merged code
+status:triage	EDEDED	Not fully specified yet; agents don't start it
+status:ready	0E8A16	Fully specified; an agent may start it once its blockers close
+status:in-progress	FEF2C0	Claimed; someone is working on it
+status:in-review	C2E0C6	A pull request is open for it
+needs-human	B60205	A person must act before this can move; the latest comment says what
+needs-design	F9D0C4	UI work that needs a design brief before it is built
+tracking	006B75	Parent issue for a larger effort; its sub-issues are the work
