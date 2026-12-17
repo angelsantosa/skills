@@ -58,6 +58,23 @@ Then enter at the first stage whose output is missing:
 
 ### 2. The loop
 
+**First, put the loop on the right model.** Everything before this step (shaping, bootstrapping, planning) is planner work. From here the spec and the issues are settled, so the loop is orchestrator work: use the `model-routing` skill to find the orchestrator model and effort.
+
+- If you are already running as that model, carry on.
+- If the harness can switch this session's model, switch it and carry on.
+- Otherwise hand the loop to one child on that model, and stop driving it yourself. In T3 Code use `delegate_task`, without worktree isolation. The brief:
+
+  ```text
+  Repo <owner/name>. Tracking issue #<n>. Mode: <ready or finish>. Limit: <k> issues at once.
+  Use the `orchestrate-work` skill on this tracking issue, starting at step 2.
+  The spec and issues are settled; you are the orchestrator. You may delegate children.
+  Hand any new planning work (unclear items, a failed destination check) back to me.
+  ```
+
+  Wait for its completion notice. When it hands planning work back, do that work yourself with the `plan-issues` skill, then hand the loop over again.
+
+When planning work turns up mid-loop (item 6 below, or a failed destination check under "Finish") and you are the orchestrator model, delegate it to the planner model rather than doing it yourself.
+
 Repeat until nothing can move.
 
 1. **Find the startable issues**: open, `status:ready`, none of its blockers still open, no `needs-human`, no assignee. When you were given a tracking issue, look only at its sub-issues.
@@ -77,7 +94,7 @@ Repeat until nothing can move.
 
 3. **Check what comes back.** A child's summary is a claim, not proof. Confirm that the PR exists and closes the issue, that its size and files fit the issue, and that its "Proof" section covers every "Done means" line. If the child failed or filed nothing, delegate once more with the failure evidence. If that fails, go one level up with the `model-routing` skill. If that fails, park the issue: add `needs-human` and post the exact question.
 
-4. **Take each PR to its end** with the `babysit-pr` skill. You own these PRs, so you watch them. Fix small review findings yourself. Send larger ones to a new child, with the findings and the branch.
+4. **Take each PR to its end** with the `babysit-pr` skill. You own these PRs, so you watch them. You don't edit code: send every real CI failure, review finding to fix, and conflicted rebase to the fixer from the `model-routing` skill (easy or ambiguous), as a new child with the PR, the branch and the failure log or findings. Then check its push like any other child's work.
 
 5. **Close out each issue** as the `ship-issue` skill describes: the comment with the run line, the line in the tracking issue, the follow-up issues, the worktree.
 

@@ -33,6 +33,7 @@ Start by working out which case this is. A folder that is already a clone of a G
    - Owner: offer the user's account (`gh api user --jq .login`) and each of their organizations (`gh api user/orgs --jq '.[].login'`). The owner is always the user's choice. Don't pick one for them, even when one option looks obvious.
    - Name: suggest one, and check it is free. `gh repo view <owner>/<name>` should fail.
    - Visibility: recommend private.
+   Once you have the answers, the rest is mechanical. Use the `model-routing` skill: if the mechanical model isn't you, delegate steps 2 to 6 to it with the owner, name, visibility and folder, and check the result with `gh repo view` and `gh label list`.
 2. **Create it.**
    - No local code yet: `gh repo create <owner>/<name> --private --description "<one line>" --clone`, in the folder where the user keeps projects. Use the current folder unless told otherwise, and say where the clone landed.
    - A local folder with code: run `git init` if needed, then `gh repo create <owner>/<name> --private --source . --remote origin`.

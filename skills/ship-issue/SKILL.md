@@ -113,7 +113,7 @@ Whoever sees the PR reach its end state does this. Under an orchestrator, that i
 - Post one comment on the issue with the outcome and a run line. Use the `github-comments` skill.
 
   ```text
-  Run: implementer GPT Sol at medium, 1 attempt, 2 review rounds, outcome merged.
+  Run: implementer Claude Opus at high, 1 attempt, 2 review rounds, outcome merged.
   ```
 
 - If the PR merged and the issue has a parent tracking issue, add one line under its "Done so far": the issue's title as a link, then what now works. Read the tracking issue again right before you write it, because other sessions edit it too.

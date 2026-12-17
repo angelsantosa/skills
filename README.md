@@ -11,7 +11,7 @@ Each skill is a folder under `skills/` with a `SKILL.md` (YAML frontmatter `name
 | `bootstrap-repo` | "set up a repo" | Creates or adopts a GitHub repo: asks who owns it, adds labels, templates and CI |
 | `plan-issues` | "file issues for this" | Turns a spec, bug or request into issues an agent can finish |
 | `ship-issue` | "ship issue 12" | Takes one issue to a merged or ready PR |
-| `design-ui` | "design this page" | Writes a design brief, builds to it, checks it in a browser |
+| `design-ui` | "design this page" | Writes a design brief, builds to it with Hallmark and frontend-design, lints and checks it in a browser |
 | `review-pr` | "review this PR" | Reviews a PR or branch when the repo has no review bot |
 | `babysit-pr` | "babysit this PR" | Gets a PR through CI and review, and merges when allowed |
 | `retro` | "run a retro" | Turns what went wrong into checks, standards and skill fixes |
@@ -30,7 +30,7 @@ Each skill works on its own. Some call others, and the installer installs them a
 
 The skills keep their state on GitHub: labels show where each issue stands, and a tracking issue maps each project. Settings for one repo live in the "Agent workflow" block that `bootstrap-repo` adds to its `AGENTS.md`. Which model does what lives in `skills/model-routing/SKILL.md`.
 
-Requirements: an authenticated [GitHub CLI](https://cli.github.com) (`gh`), and `python3` for `babysit-pr`'s `pr-wait` script. Handing work to another provider's model needs a harness that can do that, such as T3 Code.
+Requirements: an authenticated [GitHub CLI](https://cli.github.com) (`gh`), and `python3` for `babysit-pr`'s `pr-wait` script. `design-ui` also expects two design skills installed separately: Hallmark (`/hallmark`) and Claude's `frontend-design` plugin from the claude-plugins-official marketplace, plus Node for Hallmark's `sloplint`. Handing work to another provider's model needs a harness that can do that, such as T3 Code.
 
 ## Install
 
