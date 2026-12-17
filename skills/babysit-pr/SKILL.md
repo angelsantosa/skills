@@ -54,6 +54,10 @@ All of these must be true on the PR's latest commit:
 5. **On each wake, start again from step 1.** A wake is news, not a decision. Check the gate yourself.
 6. **When the gate passes**, follow "When the gate passes".
 
+## Who fixes
+
+Fixing a PR is the fixer role in the `model-routing` skill, split into easy fixes and ambiguous ones. If the model for a fix is you, fix things yourself. Otherwise you coordinate: wait, read results, rerun infrastructure failures, rebase when there are no conflicts, reply to findings you decline, and merge. Hand each real failure, finding to fix, or conflicted rebase to the fixer, with the PR, the branch and the log or findings, and check what it pushes before you wait again.
+
 ## CI failures
 
 - Read the failure: `gh run view <run id> --log-failed`.
